@@ -1,0 +1,17 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  # Scrape the Spring Boot app (Micrometer -> /actuator/prometheus)
+  - job_name: "resilience-demo"
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["host.docker.internal:8080"]
+    # For Linux hosts, uncomment the extra_hosts in docker-compose (below)
+    # so host.docker.internal resolves inside containers.
+
+  # Scrape Prometheus itself
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["prometheus:9090"]

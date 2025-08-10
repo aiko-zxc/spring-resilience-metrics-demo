@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: resilience-demo
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    prometheus:
+      enabled: true
+    health:
+      show-details: never
+
+  metrics:
+    tags:
+      application: ${spring.application.name}
+      instance: local
+
+# Useful histograms/SLOs for Grafana later
+management.metrics.distribution:
+  percentiles-histogram:
+    http.server.requests: true
+  slo:
+    http.server.requests: 50ms,100ms,200ms,500ms,1s,2s,5s
